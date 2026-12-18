@@ -1,5 +1,7 @@
 # Neural Network from Scratch (NumPy only)
 
+[![Tests](https://github.com/Mohammed-Zakee/nn-from-scratch/actions/workflows/tests.yml/badge.svg)](https://github.com/Mohammed-Zakee/nn-from-scratch/actions/workflows/tests.yml)
+
 A small multilayer perceptron written in plain NumPy, with every forward and backward pass done by hand, plus a picture of the **loss landscape** and the **path gradient descent takes through it**.
 
 The goal is to show the maths behind training, not just how to call a library: there's no PyTorch, no TensorFlow and no autograd anywhere in this repo.

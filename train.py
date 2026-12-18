@@ -31,7 +31,11 @@ def main():
     model = MLP([2, *args.hidden, classes], args.activation, seed=0)
     history, snaps = train(model, x, y, args.epochs, args.lr, args.momentum)
     acc = (model.predict(x) == y).mean()
-    print(f"final loss {history[-1]:.4f}  accuracy {acc:.1%}  parameters {snaps.shape[1]}")
+    # A fresh sample from the same distribution (different seed) shows whether the model generalises.
+    xt, yt = spirals(seed=1) if args.dataset == "spirals" else moons(seed=1)
+    test_acc = (model.predict(xt) == yt).mean()
+    print(f"final loss {history[-1]:.4f}  train accuracy {acc:.1%}  held-out accuracy {test_acc:.1%}  "
+          f"parameters {snaps.shape[1]}")
 
     out = Path(args.out)
     out.mkdir(exist_ok=True)
